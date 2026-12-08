@@ -20,5 +20,37 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Tests
         run: flutter test
+      - name: Screenshots of every screen
+        run: flutter test screenshots/shots_test.dart --update-goldens
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/goldens/*.png
       - name: Build web (proves the app compiles)
-        run: flutter build web --release
+        run: |
+          flutter create . --platforms web --project-name stipa
+          flutter build web --release --base-href /ios-final/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: build/web
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build Android APK
+        run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stipa-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
