@@ -23,6 +23,12 @@ Future<void> _loadFonts() async {
   final manrope = FontLoader('Manrope')
     ..addFont(rootBundle.load('assets/fonts/Manrope-Variable.ttf'));
   await manrope.load();
+  final dejavu = File('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf');
+  if (dejavu.existsSync()) {
+    final fb = FontLoader('TengeFallback')
+      ..addFont(Future.value(ByteData.view(dejavu.readAsBytesSync().buffer)));
+    await fb.load();
+  }
   final root = Platform.environment['FLUTTER_ROOT'];
   if (root != null) {
     final f = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');

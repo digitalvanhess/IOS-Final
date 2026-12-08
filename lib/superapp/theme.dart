@@ -144,6 +144,9 @@ class Rd {
 class St {
   static TextStyle _t(double size, FontWeight w, double lineHeight) => TextStyle(
         fontFamily: 'Manrope',
+        // Manrope has no ₸ glyph: phones fall back to the system font;
+        // the screenshot test loads DejaVu Sans under this name.
+        fontFamilyFallback: const ['TengeFallback'],
         fontSize: size,
         fontWeight: w,
         height: lineHeight / size,
