@@ -78,7 +78,7 @@ class _VendorScreenState extends State<VendorScreen> {
                       const SizedBox(width: Sp.s12),
                     ],
                     Expanded(
-                      child: SButton('Отметить готовым',
+                      child: SButton('Готово',
                           height: 44,
                           onTap: () => s.setOrderStatus(o, OrderStatus.ready)),
                     ),
