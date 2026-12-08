@@ -5,6 +5,9 @@ on:
     branches: [main, figma-superapp]
   pull_request:
 
+permissions:
+  contents: write
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -26,6 +29,16 @@ jobs:
         with:
           name: screenshots
           path: screenshots/goldens/*.png
+      - name: Publish screenshots to the "screenshots" branch
+        if: github.event_name == 'push'
+        run: |
+          mkdir -p /tmp/shots && cp screenshots/goldens/*.png /tmp/shots/
+          cd /tmp/shots
+          git init -q -b screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Screenshots for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" screenshots
       - name: Build web (proves the app compiles)
         run: |
           flutter create . --platforms web --project-name stipa
