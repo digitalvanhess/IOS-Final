@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   check:
@@ -42,9 +44,25 @@ jobs:
       - name: Build web (proves the app compiles)
         run: |
           flutter create . --platforms web --project-name stipa
-          flutter build web --release --base-href /ios-final/
+          flutter build web --release --base-href /IOS-Final/
       - uses: actions/upload-artifact@v4
         with:
           name: web
           path: build/web
+      - name: Package site for GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
 
