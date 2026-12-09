@@ -10,9 +10,18 @@ import 'providers/cart_provider.dart';
 import 'providers/settings_provider.dart';
 import 'screens/root_screen.dart';
 import 'services/notes_storage.dart';
+import 'superapp/app.dart';
 import 'theme/app_theme.dart';
 
-Future<void> main() async {
+/// Entry point: the Stipa super-app built from the UI/UX Figma file.
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const StipaSuperApp());
+}
+
+/// The previous lab app (iOS course, labs 7–13). Kept so its widget tests
+/// still run; start it with `flutter run -t lib/main_legacy.dart`.
+Future<void> legacyMain() async {
   // Plugins (SharedPreferences uses a platform channel) need the binding
   // before runApp().
   WidgetsFlutterBinding.ensureInitialized();
