@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stipa/superapp/app.dart';
-import 'package:stipa/superapp/models.dart';
-import 'package:stipa/superapp/state.dart';
+import 'package:stipa/app.dart';
+import 'package:stipa/models/app_models.dart';
+import 'package:stipa/providers/app_state.dart';
 
 void main() {
   // A fixed clock: Monday 7 Dec 2026, 12:00 → 18 days to the 25th.

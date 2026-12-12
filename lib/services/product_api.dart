@@ -5,78 +5,75 @@ import 'package:http/http.dart' as http;
 
 import '../models/product.dart';
 
-/// Error shown on the offline / error screen. [message] is ready for the UI.
+/// Error with a message we can show to the user as is.
 class ProductApiException implements Exception {
   final String message;
-  final int? statusCode;
-
-  const ProductApiException(this.message, {this.statusCode});
+  const ProductApiException(this.message);
 
   @override
   String toString() => message;
 }
 
-/// Loads products from https://fakestoreapi.com (LW10).
-///
-/// The [http.Client] is injectable, so tests use `MockClient` and never
-/// touch the network.
+/// Talks to the real cloud REST API https://fakestoreapi.com.
 class ProductApi {
-  static final productsUri = Uri.parse('https://fakestoreapi.com/products');
+  static const baseUrl = 'https://fakestoreapi.com';
   static const timeout = Duration(seconds: 10);
 
-  final http.Client _client;
+  /// Tests pass a fake client (MockClient), the app uses the real one.
+  final http.Client client;
+  ProductApi({http.Client? client}) : client = client ?? http.Client();
 
-  ProductApi({http.Client? client}) : _client = client ?? http.Client();
-
+  /// GET /products → list of products.
   Future<List<Product>> fetchProducts() async {
-    try {
-      final response = await _client.get(productsUri).timeout(timeout);
+    final data = await _get('/products');
+    if (data is! List) {
+      throw const ProductApiException('Сервер прислал не список');
+    }
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(Product.fromJson)
+        .toList();
+  }
 
-      switch (response.statusCode) {
-        case 200:
-          // utf8 decode, so non-ASCII text is not garbled.
-          final data = jsonDecode(utf8.decode(response.bodyBytes));
-          if (data is! List) {
-            throw const FormatException('Expected a JSON list');
-          }
-          return data
-              .whereType<Map<String, dynamic>>()
-              .map(Product.fromJson)
-              .toList();
-        case 404:
-          throw const ProductApiException(
-            'Каталог не найден (404)',
-            statusCode: 404,
-          );
-        case >= 500:
-          throw ProductApiException(
-            'Сервер магазина недоступен (${response.statusCode}). '
-            'Попробуйте позже.',
-            statusCode: response.statusCode,
-          );
-        default:
-          throw ProductApiException(
-            'Неожиданный ответ сервера (${response.statusCode})',
-            statusCode: response.statusCode,
-          );
-      }
+  /// GET /products/{id} → one product (used by the deep link).
+  Future<Product> fetchProduct(int id) async {
+    final data = await _get('/products/$id');
+    if (data is! Map<String, dynamic>) {
+      throw const ProductApiException('Товар не найден');
+    }
+    return Product.fromJson(data);
+  }
+
+  /// Sends the request and turns every kind of failure into a
+  /// [ProductApiException] with a Russian message.
+  Future<Object?> _get(String path) async {
+    final http.Response response;
+    try {
+      response = await client.get(Uri.parse('$baseUrl$path')).timeout(timeout);
     } on TimeoutException {
-      throw const ProductApiException(
-        'Сервер не ответил за 10 секунд. Проверьте интернет.',
-      );
+      throw const ProductApiException('Сервер не ответил за 10 секунд');
     } on http.ClientException {
-      // No network, DNS failure, airplane mode (SocketException inside).
-      throw const ProductApiException(
-        'Нет подключения к интернету. Выключите авиарежим или '
-        'подключитесь к Wi‑Fi.',
-      );
+      // No internet, DNS error, connection closed...
+      throw const ProductApiException('Нет подключения к интернету');
+    }
+
+    if (response.statusCode == 404) {
+      throw const ProductApiException('Не найдено (404)');
+    }
+    if (response.statusCode >= 500) {
+      throw ProductApiException('Ошибка сервера (${response.statusCode})');
+    }
+    if (response.statusCode != 200) {
+      throw ProductApiException('Ошибка запроса (${response.statusCode})');
+    }
+    // fakestoreapi answers 200 with an empty body for an unknown id.
+    if (response.body.trim().isEmpty) {
+      throw const ProductApiException('Не найдено');
+    }
+    try {
+      return jsonDecode(utf8.decode(response.bodyBytes));
     } on FormatException {
-      throw const ProductApiException('Сервер прислал некорректные данные.');
-    } on ProductApiException {
-      rethrow;
-    } catch (_) {
-      // TLS errors and anything else: still a friendly message + Retry.
-      throw const ProductApiException('Не удалось загрузить товары.');
+      throw const ProductApiException('Сервер прислал неверные данные');
     }
   }
 }
