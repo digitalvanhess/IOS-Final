@@ -6,17 +6,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:stipa/lw13/models/diary_entry.dart';
-import 'package:stipa/lw13/screens/photo_diary_screen.dart';
-import 'package:stipa/lw13/services/diary_storage.dart';
-import 'package:stipa/lw13/services/location_service.dart';
-import 'package:stipa/lw13/services/media_service.dart';
-import 'package:stipa/main.dart';
-import 'package:stipa/providers/settings_provider.dart';
-import 'package:stipa/screens/profile_screen.dart';
-import 'package:stipa/services/notes_storage.dart';
-import 'package:stipa/theme/app_theme.dart';
-import 'package:stipa/utils/format.dart';
+import 'package:stipa/labs/lw13/models/diary_entry.dart';
+import 'package:stipa/labs/lw13/screens/photo_diary_screen.dart';
+import 'package:stipa/labs/lw13/services/diary_storage.dart';
+import 'package:stipa/labs/lw13/services/location_service.dart';
+import 'package:stipa/labs/lw13/services/media_service.dart';
+import 'package:stipa/labs/labs_app.dart';
+import 'package:stipa/labs/providers/settings_provider.dart';
+import 'package:stipa/labs/screens/profile_screen.dart';
+import 'package:stipa/labs/services/notes_storage.dart';
+import 'package:stipa/labs/theme/app_theme.dart';
+import 'package:stipa/labs/utils/format.dart';
 
 const _sizes = {
   'iPhone SE': Size(320, 568),

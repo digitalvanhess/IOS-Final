@@ -3,9 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../models.dart';
-import '../state.dart';
-import '../theme.dart';
+import '../models/app_models.dart';
+import '../utils/format.dart';
+import '../providers/app_state.dart';
+import '../theme/stipa_theme.dart';
 
 /// Surface card (Figma: radius/md–lg, color/surface).
 class SCard extends StatelessWidget {
@@ -344,7 +345,7 @@ class BackBar extends StatelessWidget implements PreferredSizeWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: St.heading.copyWith(color: context.c.text))),
-            if (action != null) action!,
+            ?action,
           ]),
         ),
       );

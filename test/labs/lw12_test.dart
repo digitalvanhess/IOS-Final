@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:stipa/lw12/bloc/auth/auth_cubit.dart';
-import 'package:stipa/lw12/bloc/cart/cart_bloc.dart';
-import 'package:stipa/lw12/data/shop_catalog.dart';
-import 'package:stipa/lw12/screens/login_screen.dart';
-import 'package:stipa/lw12/screens/shop_cart_screen.dart';
-import 'package:stipa/lw12/screens/shop_catalog_screen.dart';
-import 'package:stipa/lw13/services/diary_storage.dart';
-import 'package:stipa/main.dart';
-import 'package:stipa/providers/settings_provider.dart';
-import 'package:stipa/screens/profile_screen.dart';
-import 'package:stipa/services/notes_storage.dart';
-import 'package:stipa/utils/format.dart';
+import 'package:stipa/labs/lw12/bloc/auth/auth_cubit.dart';
+import 'package:stipa/labs/lw12/bloc/cart/cart_bloc.dart';
+import 'package:stipa/labs/lw12/data/shop_catalog.dart';
+import 'package:stipa/labs/lw12/screens/login_screen.dart';
+import 'package:stipa/labs/lw12/screens/shop_cart_screen.dart';
+import 'package:stipa/labs/lw12/screens/shop_catalog_screen.dart';
+import 'package:stipa/labs/lw13/services/diary_storage.dart';
+import 'package:stipa/labs/labs_app.dart';
+import 'package:stipa/labs/providers/settings_provider.dart';
+import 'package:stipa/labs/screens/profile_screen.dart';
+import 'package:stipa/labs/services/notes_storage.dart';
+import 'package:stipa/labs/utils/format.dart';
 
 const _sizes = {
   'iPhone SE': Size(320, 568),

@@ -3,14 +3,14 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:stipa/lw13/services/diary_storage.dart';
-import 'package:stipa/main.dart';
-import 'package:stipa/models/note_item.dart';
-import 'package:stipa/providers/settings_provider.dart';
-import 'package:stipa/screens/profile_screen.dart';
-import 'package:stipa/screens/vault_screen.dart';
-import 'package:stipa/services/notes_storage.dart';
-import 'package:stipa/theme/app_theme.dart';
+import 'package:stipa/labs/lw13/services/diary_storage.dart';
+import 'package:stipa/labs/labs_app.dart';
+import 'package:stipa/labs/models/note_item.dart';
+import 'package:stipa/labs/providers/settings_provider.dart';
+import 'package:stipa/labs/screens/profile_screen.dart';
+import 'package:stipa/labs/screens/vault_screen.dart';
+import 'package:stipa/labs/services/notes_storage.dart';
+import 'package:stipa/labs/theme/app_theme.dart';
 
 const _sizes = {
   'iPhone SE': Size(320, 568),

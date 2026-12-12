@@ -6,16 +6,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:stipa/superapp/models.dart';
-import 'package:stipa/superapp/screens/login.dart';
-import 'package:stipa/superapp/screens/money.dart';
-import 'package:stipa/superapp/screens/profile.dart';
-import 'package:stipa/superapp/screens/shell.dart';
-import 'package:stipa/superapp/screens/shop.dart';
-import 'package:stipa/superapp/screens/staff.dart';
-import 'package:stipa/superapp/screens/study.dart';
-import 'package:stipa/superapp/state.dart';
-import 'package:stipa/superapp/theme.dart';
+import 'package:stipa/models/app_models.dart';
+import 'package:stipa/screens/login.dart';
+import 'package:stipa/screens/money.dart';
+import 'package:stipa/screens/profile.dart';
+import 'package:stipa/screens/shell.dart';
+import 'package:stipa/screens/shop.dart';
+import 'package:stipa/screens/staff.dart';
+import 'package:stipa/screens/study.dart';
+import 'package:stipa/providers/app_state.dart';
+import 'package:stipa/theme/stipa_theme.dart';
 
 DateTime clock() => DateTime(2026, 12, 7, 12);
 

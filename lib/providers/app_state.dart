@@ -3,7 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'models.dart';
+import '../models/app_models.dart';
+import '../utils/format.dart';
 
 /// The whole app state. Its fields mirror the Figma prototype variables
 /// (collection "App State"): dailyLeft, balance, cartCount, cartTotal,

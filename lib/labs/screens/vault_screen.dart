@@ -20,7 +20,7 @@ class VaultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The theme comes from MaterialApp (themeMode in main.dart).
+    // The theme comes from MaterialApp (themeMode in labs_app.dart).
     return const _VaultView();
   }
 }

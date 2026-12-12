@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../models.dart';
-import '../state.dart';
-import '../theme.dart';
+import '../models/app_models.dart';
+import '../providers/app_state.dart';
+import '../theme/stipa_theme.dart';
 import '../widgets/ui.dart';
 import 'shop.dart';
 

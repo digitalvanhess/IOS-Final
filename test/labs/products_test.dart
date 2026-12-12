@@ -6,14 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
-import 'package:stipa/models/product.dart';
-import 'package:stipa/providers/cart_provider.dart';
-import 'package:stipa/screens/cart_screen.dart';
-import 'package:stipa/screens/product_detail_screen.dart';
-import 'package:stipa/screens/products_screen.dart';
-import 'package:stipa/services/product_api.dart';
-import 'package:stipa/theme/app_theme.dart';
-import 'package:stipa/utils/format.dart';
+import 'package:stipa/labs/models/product.dart';
+import 'package:stipa/labs/providers/cart_provider.dart';
+import 'package:stipa/labs/screens/cart_screen.dart';
+import 'package:stipa/labs/screens/product_detail_screen.dart';
+import 'package:stipa/labs/screens/products_screen.dart';
+import 'package:stipa/labs/services/product_api.dart';
+import 'package:stipa/labs/theme/app_theme.dart';
+import 'package:stipa/labs/utils/format.dart';
 
 /// Two products like fakestoreapi returns them. Note `price: 22` (int)
 /// and `rate: 4` (int): the model must not crash on them.

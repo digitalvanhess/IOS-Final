@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'models.dart';
+import 'models/app_models.dart';
 import 'screens/login.dart';
 import 'screens/shell.dart';
 import 'screens/staff.dart';
-import 'state.dart';
-import 'theme.dart';
+import 'providers/app_state.dart';
+import 'theme/stipa_theme.dart';
 
 /// Stipa super-app: the coded version of the Figma file
 /// (pages 02_DESIGNER_VERSION, 05_SCREENS, 06_PROTOTYPE_VARIABLES).

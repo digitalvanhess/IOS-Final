@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:stipa/lw13/services/diary_storage.dart';
-import 'package:stipa/main.dart';
-import 'package:stipa/providers/settings_provider.dart';
-import 'package:stipa/screens/cart_screen.dart';
-import 'package:stipa/screens/catalog_screen.dart';
-import 'package:stipa/screens/add_expense_screen.dart';
-import 'package:stipa/screens/expense_detail_screen.dart';
-import 'package:stipa/screens/history_screen.dart';
-import 'package:stipa/services/notes_storage.dart';
-import 'package:stipa/utils/format.dart';
-import 'package:stipa/widgets/expense_list_row.dart';
+import 'package:stipa/labs/lw13/services/diary_storage.dart';
+import 'package:stipa/labs/labs_app.dart';
+import 'package:stipa/labs/providers/settings_provider.dart';
+import 'package:stipa/labs/screens/cart_screen.dart';
+import 'package:stipa/labs/screens/catalog_screen.dart';
+import 'package:stipa/labs/screens/add_expense_screen.dart';
+import 'package:stipa/labs/screens/expense_detail_screen.dart';
+import 'package:stipa/labs/screens/history_screen.dart';
+import 'package:stipa/labs/services/notes_storage.dart';
+import 'package:stipa/labs/utils/format.dart';
+import 'package:stipa/labs/widgets/expense_list_row.dart';
 
 /// Phone sizes we check for layout overflows (logical pixels).
 const _sizes = {
