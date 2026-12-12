@@ -53,10 +53,12 @@ class AppState extends ChangeNotifier {
   bool isDark = true;
   bool pushEnabled = true;
 
-  void login(Role r, {String mail = 'ivan@narxoz.kz'}) {
+  /// [remember] = the «Запомнить меня» checkbox: only then the login is
+  /// saved to secure storage and survives a restart.
+  void login(Role r, {String mail = 'ivan@narxoz.kz', bool remember = true}) {
     role = r;
     email = mail;
-    session?.save(r, mail);
+    if (remember) session?.save(r, mail);
     notifyListeners();
   }
 

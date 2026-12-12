@@ -43,7 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
       _passError = _pass.text.length < 8 ? 'Минимум 8 символов' : null;
     });
     if (_emailError != null || _passError != null) return;
-    context.read<AppState>().login(role, mail: e);
+    context.read<AppState>().login(role, mail: e, remember: _remember);
   }
 
   @override
