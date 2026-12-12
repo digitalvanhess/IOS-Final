@@ -37,7 +37,9 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() {
       _emailError = !_emailRe.hasMatch(e)
           ? 'Неверный формат почты'
-          : (!e.endsWith('narxoz.kz') ? 'Используй университетскую почту @narxoz.kz' : null);
+          : (!e.endsWith('narxoz.kz')
+                ? 'Используй университетскую почту @narxoz.kz'
+                : null);
       _passError = _pass.text.length < 8 ? 'Минимум 8 символов' : null;
     });
     if (_emailError != null || _passError != null) return;
@@ -52,19 +54,27 @@ class _LoginScreenState extends State<LoginScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 32, 16, 24),
           children: [
-            Row(children: [
-              Container(
+            Row(
+              children: [
+                Container(
                   width: 12,
                   height: 12,
-                  decoration: BoxDecoration(color: c.accent, shape: BoxShape.circle)),
-              const SizedBox(width: 8),
-              Text('stipa', style: St.title.copyWith(color: c.text)),
-            ]),
+                  decoration: BoxDecoration(
+                    color: c.accent,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text('stipa', style: St.title.copyWith(color: c.text)),
+              ],
+            ),
             const SizedBox(height: Sp.s24),
             Text('Вход в аккаунт', style: St.title.copyWith(color: c.text)),
             const SizedBox(height: 6),
-            Text('Деньги, учёба, спорт и еда в кампусе — в одном приложении',
-                style: St.body.copyWith(color: c.text2)),
+            Text(
+              'Деньги, учёба, спорт и еда в кампусе — в одном приложении',
+              style: St.body.copyWith(color: c.text2),
+            ),
             const SizedBox(height: Sp.s24),
             _Field(
               label: 'Почта',
@@ -86,52 +96,76 @@ class _LoginScreenState extends State<LoginScreen> {
               fieldKey: const Key('login-pass'),
               suffix: IconButton(
                 tooltip: _hide ? 'Показать пароль' : 'Скрыть пароль',
-                icon: Icon(_hide ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                    color: c.text2),
+                icon: Icon(
+                  _hide
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                  color: c.text2,
+                ),
                 onPressed: () => setState(() => _hide = !_hide),
               ),
             ),
             const SizedBox(height: Sp.s12),
             GestureDetector(
               onTap: () => setState(() => _remember = !_remember),
-              child: Row(children: [
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 150),
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: _remember ? c.accent : c.surface,
-                    borderRadius: BorderRadius.circular(7),
-                    border: Border.all(color: _remember ? c.accent : c.line, width: 1.5),
+              child: Row(
+                children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 150),
+                    width: 24,
+                    height: 24,
+                    decoration: BoxDecoration(
+                      color: _remember ? c.accent : c.surface,
+                      borderRadius: BorderRadius.circular(7),
+                      border: Border.all(
+                        color: _remember ? c.accent : c.line,
+                        width: 1.5,
+                      ),
+                    ),
+                    child: _remember
+                        ? Icon(Icons.check_rounded, size: 16, color: c.onAccent)
+                        : null,
                   ),
-                  child: _remember
-                      ? Icon(Icons.check_rounded, size: 16, color: c.onAccent)
-                      : null,
-                ),
-                const SizedBox(width: 12),
-                Text('Запомнить меня', style: St.body.copyWith(color: c.text)),
-              ]),
+                  const SizedBox(width: 12),
+                  Text(
+                    'Запомнить меня',
+                    style: St.body.copyWith(color: c.text),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: Sp.s24),
-            SButton('Войти как студент',
-                key: const Key('login-student'), onTap: () => _submit(Role.student)),
+            SButton(
+              'Войти как студент',
+              key: const Key('login-student'),
+              onTap: () => _submit(Role.student),
+            ),
             const SizedBox(height: Sp.s12),
-            SButton('Войти как сотрудник кафетерия',
-                key: const Key('login-vendor'),
-                style: BtnStyle.secondary,
-                onTap: () => _submit(Role.vendor)),
+            SButton(
+              'Войти как сотрудник кафетерия',
+              key: const Key('login-vendor'),
+              style: BtnStyle.secondary,
+              onTap: () => _submit(Role.vendor),
+            ),
             const SizedBox(height: Sp.s12),
-            SButton('Войти как администратор',
-                key: const Key('login-admin'),
-                style: BtnStyle.secondary,
-                onTap: () => _submit(Role.admin)),
+            SButton(
+              'Войти как администратор',
+              key: const Key('login-admin'),
+              style: BtnStyle.secondary,
+              onTap: () => _submit(Role.admin),
+            ),
             const SizedBox(height: Sp.s20),
             Center(
               child: TextButton(
-                onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => const CafeteriaScreen(guest: true))),
-                child: Text('Посмотреть меню кафетерия без входа →',
-                    style: St.label.copyWith(color: c.accentText)),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const CafeteriaScreen(guest: true),
+                  ),
+                ),
+                child: Text(
+                  'Посмотреть меню кафетерия без входа →',
+                  style: St.label.copyWith(color: c.accentText),
+                ),
               ),
             ),
           ],
@@ -189,40 +223,53 @@ class _FieldState extends State<_Field> {
     final c = context.c;
     final err = widget.error != null;
     final border = err ? c.error : (_focus.hasFocus ? c.accent : c.line);
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(widget.label, style: St.label.copyWith(color: c.text2)),
-      const SizedBox(height: 8),
-      AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        height: 52,
-        padding: const EdgeInsets.only(left: 16, right: 4),
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: BorderRadius.circular(Rd.sm),
-          border: Border.all(color: border, width: _focus.hasFocus || err ? 2 : 1),
-        ),
-        child: Row(children: [
-          Icon(widget.icon, color: err ? c.error : c.text2, size: 20),
-          const SizedBox(width: 12),
-          Expanded(
-            child: TextField(
-              key: widget.fieldKey,
-              controller: widget.controller,
-              focusNode: _focus,
-              obscureText: widget.obscure,
-              keyboardType: widget.keyboard,
-              style: St.body.copyWith(color: c.text),
-              decoration: const InputDecoration(
-                  border: InputBorder.none, isCollapsed: true),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(widget.label, style: St.label.copyWith(color: c.text2)),
+        const SizedBox(height: 8),
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          height: 52,
+          padding: const EdgeInsets.only(left: 16, right: 4),
+          decoration: BoxDecoration(
+            color: c.surface,
+            borderRadius: BorderRadius.circular(Rd.sm),
+            border: Border.all(
+              color: border,
+              width: _focus.hasFocus || err ? 2 : 1,
             ),
           ),
-          if (err) Icon(Icons.error_outline_rounded, color: c.error, size: 20),
-          if (widget.suffix != null) widget.suffix!,
-        ]),
-      ),
-      const SizedBox(height: 6),
-      Text(widget.error ?? widget.helper,
-          style: St.caption.copyWith(color: err ? c.error : c.text2)),
-    ]);
+          child: Row(
+            children: [
+              Icon(widget.icon, color: err ? c.error : c.text2, size: 20),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextField(
+                  key: widget.fieldKey,
+                  controller: widget.controller,
+                  focusNode: _focus,
+                  obscureText: widget.obscure,
+                  keyboardType: widget.keyboard,
+                  style: St.body.copyWith(color: c.text),
+                  decoration: const InputDecoration(
+                    border: InputBorder.none,
+                    isCollapsed: true,
+                  ),
+                ),
+              ),
+              if (err)
+                Icon(Icons.error_outline_rounded, color: c.error, size: 20),
+              if (widget.suffix != null) widget.suffix!,
+            ],
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          widget.error ?? widget.helper,
+          style: St.caption.copyWith(color: err ? c.error : c.text2),
+        ),
+      ],
+    );
   }
 }

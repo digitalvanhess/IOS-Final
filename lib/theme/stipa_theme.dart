@@ -142,7 +142,8 @@ class Rd {
 
 /// Text styles from Figma ("Stipa/…"), Manrope variable font.
 class St {
-  static TextStyle _t(double size, FontWeight w, double lineHeight) => TextStyle(
+  static TextStyle _t(double size, FontWeight w, double lineHeight) =>
+      TextStyle(
         fontFamily: 'Manrope',
         // Manrope has no ₸ glyph: phones fall back to the system font;
         // the screenshot test loads DejaVu Sans under this name.
@@ -168,17 +169,18 @@ extension StipaContext on BuildContext {
 }
 
 ThemeData buildStipaTheme(StipaColors p, Brightness b) {
-  final scheme = (b == Brightness.dark
-          ? const ColorScheme.dark()
-          : const ColorScheme.light())
-      .copyWith(
-    primary: p.accent,
-    onPrimary: p.onAccent,
-    secondary: p.secondary,
-    surface: p.bg,
-    onSurface: p.text,
-    error: p.error,
-  );
+  final scheme =
+      (b == Brightness.dark
+              ? const ColorScheme.dark()
+              : const ColorScheme.light())
+          .copyWith(
+            primary: p.accent,
+            onPrimary: p.onAccent,
+            secondary: p.secondary,
+            surface: p.bg,
+            onSurface: p.text,
+            error: p.error,
+          );
   return ThemeData(
     useMaterial3: true,
     brightness: b,
