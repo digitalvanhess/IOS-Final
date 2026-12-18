@@ -84,7 +84,11 @@ class AppState extends ChangeNotifier {
   late int balance;
   final int stipendAmount = 42000;
   final int payDay = 25;
-  final List<Expense> expenses = [];
+  /// Lists in the store are never changed in place: every change builds a
+  /// NEW list (`[e, ...expenses]`) and assigns it. So the old and the new
+  /// state are different objects, `context.select` / `==` notice the change,
+  /// and a screen holding the old list does not see it change under it.
+  List<Expense> expenses = [];
   final List<Income> incomes = [];
   int _nextExpenseId = 1;
   double gpa = 3.42;
@@ -134,7 +138,7 @@ class AppState extends ChangeNotifier {
       category: category,
       at: now,
     );
-    expenses.insert(0, e);
+    expenses = [e, ...expenses];
     balance -= amount;
     _saveMoney();
     if (dailyLeft < 0) {
@@ -155,7 +159,8 @@ class AppState extends ChangeNotifier {
   }
 
   void removeExpense(Expense e) {
-    if (expenses.remove(e)) {
+    if (expenses.contains(e)) {
+      expenses = expenses.where((x) => x != e).toList();
       balance += e.amount;
       _saveMoney();
       notifyListeners();
@@ -165,8 +170,7 @@ class AppState extends ChangeNotifier {
   /// Undo for a deleted expense: puts it back in date order.
   void restoreExpense(Expense e) {
     if (expenses.contains(e)) return;
-    expenses.add(e);
-    expenses.sort((a, b) => b.at.compareTo(a.at));
+    expenses = [...expenses, e]..sort((a, b) => b.at.compareTo(a.at));
     balance -= e.amount;
     _saveMoney();
     notifyListeners();
@@ -268,7 +272,7 @@ class AppState extends ChangeNotifier {
     ),
   ];
 
-  final Map<String, int> cart = {};
+  Map<String, int> cart = {};
   Order? activeOrder;
   final List<Order> vendorQueue = [];
   int _orderNo = 128;
@@ -282,17 +286,15 @@ class AppState extends ChangeNotifier {
 
   void addToCart(MenuItem item) {
     if (!item.inStock) return;
-    cart[item.id] = qty(item.id) + 1;
+    cart = {...cart, item.id: qty(item.id) + 1};
     notifyListeners();
   }
 
   void removeFromCart(MenuItem item) {
     final q = qty(item.id);
-    if (q <= 1) {
-      cart.remove(item.id);
-    } else {
-      cart[item.id] = q - 1;
-    }
+    cart = q <= 1
+        ? (Map.of(cart)..remove(item.id))
+        : {...cart, item.id: q - 1};
     notifyListeners();
   }
 
@@ -321,7 +323,7 @@ class AppState extends ChangeNotifier {
     );
     activeOrder = order;
     vendorQueue.insert(0, order);
-    cart.clear();
+    cart = {};
     addExpense(
       total,
       Category.cafe,
@@ -364,7 +366,7 @@ class AppState extends ChangeNotifier {
 
   // ------------------------------------------------------ online store
   /// Products from the REST API that the user put in the cart.
-  final List<Product> storeCart = [];
+  List<Product> storeCart = [];
 
   int get storeCartCount => storeCart.length;
   int get storeCartTotal => storeCart.fold(0, (sum, p) => sum + p.priceKzt);
@@ -372,13 +374,13 @@ class AppState extends ChangeNotifier {
 
   void addToStoreCart(Product p) {
     if (isInStoreCart(p)) return;
-    storeCart.add(p);
+    storeCart = [...storeCart, p];
     storage?.saveStoreCart(storeCart);
     notifyListeners();
   }
 
   void removeFromStoreCart(Product p) {
-    storeCart.removeWhere((x) => x.id == p.id);
+    storeCart = storeCart.where((x) => x.id != p.id).toList();
     storage?.saveStoreCart(storeCart);
     notifyListeners();
   }
@@ -386,13 +388,14 @@ class AppState extends ChangeNotifier {
   /// Undo after a delete: puts the product back where it was.
   void restoreToStoreCart(Product p, int index) {
     if (isInStoreCart(p)) return;
-    storeCart.insert(index.clamp(0, storeCart.length), p);
+    final at = index.clamp(0, storeCart.length);
+    storeCart = [...storeCart.take(at), p, ...storeCart.skip(at)];
     storage?.saveStoreCart(storeCart);
     notifyListeners();
   }
 
   void clearStoreCart() {
-    storeCart.clear();
+    storeCart = [];
     storage?.saveStoreCart(storeCart);
     notifyListeners();
   }
@@ -402,7 +405,7 @@ class AppState extends ChangeNotifier {
     if (storeCart.isEmpty) return;
     final count = storeCart.length;
     final total = storeCartTotal;
-    storeCart.clear();
+    storeCart = [];
     storage?.saveStoreCart(storeCart);
     addExpense(
       total,
@@ -619,13 +622,11 @@ class AppState extends ChangeNotifier {
     final disk = storage;
     if (disk == null) return;
     isDark = disk.loadDarkMode();
-    storeCart.addAll(disk.loadStoreCart());
+    storeCart = disk.loadStoreCart();
     final savedExpenses = disk.loadExpenses();
     final savedBalance = disk.loadBalance();
     if (savedExpenses != null && savedBalance != null) {
-      expenses
-        ..clear()
-        ..addAll(savedExpenses);
+      expenses = savedExpenses;
       balance = savedBalance;
       for (final e in savedExpenses) {
         if (e.id >= _nextExpenseId) _nextExpenseId = e.id + 1;

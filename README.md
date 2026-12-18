@@ -19,6 +19,39 @@ the Figma tokens.
 A detailed walkthrough in Russian for the defense:
 [docs/DEFENSE_RU.md](docs/DEFENSE_RU.md).
 
+## Screenshots
+
+| Login | «Сегодня» hub | Light theme | New expense |
+|---|---|---|---|
+| <img src="screenshots/goldens/01_login.png" width="200"> | <img src="screenshots/goldens/02_hub.png" width="200"> | <img src="screenshots/goldens/03_hub_light.png" width="200"> | <img src="screenshots/goldens/04_add_expense.png" width="200"> |
+
+| Overview | Schedule | Cafeteria | Order status |
+|---|---|---|---|
+| <img src="screenshots/goldens/05_overview.png" width="200"> | <img src="screenshots/goldens/07_study.png" width="200"> | <img src="screenshots/goldens/10_menu.png" width="200"> | <img src="screenshots/goldens/12_order.png" width="200"> |
+
+| Product (REST API) | Store cart | Profile | Notifications |
+|---|---|---|---|
+| <img src="screenshots/goldens/21_product.png" width="200"> | <img src="screenshots/goldens/22_store_cart.png" width="200"> | <img src="screenshots/goldens/14_profile.png" width="200"> | <img src="screenshots/goldens/15_notifications.png" width="200"> |
+
+All 23 screens are in [`screenshots/goldens/`](screenshots/goldens). They are
+rendered by `flutter test screenshots/shots_test.dart --update-goldens`
+(there is no network in tests, so product photos show a placeholder).
+
+## Dependencies
+
+| Package | What for |
+|---|---|
+| [`provider`](https://pub.dev/packages/provider) | global store `AppState` (ChangeNotifier) |
+| [`http`](https://pub.dev/packages/http) | REST API requests to fakestoreapi.com |
+| [`shared_preferences`](https://pub.dev/packages/shared_preferences) | theme, cart and expenses on disk (JSON) |
+| [`flutter_secure_storage`](https://pub.dev/packages/flutter_secure_storage) | saved login in Keychain / KeyStore |
+| [`app_links`](https://pub.dev/packages/app_links) | deep links `narxoz://store/product/{id}` |
+| [`flutter_bloc`](https://pub.dev/packages/flutter_bloc), [`equatable`](https://pub.dev/packages/equatable) | lab 12 (BLoC / Cubit) |
+| [`image_picker`](https://pub.dev/packages/image_picker), [`geolocator`](https://pub.dev/packages/geolocator), [`permission_handler`](https://pub.dev/packages/permission_handler), [`path_provider`](https://pub.dev/packages/path_provider) | lab 13 (camera, GPS, files) |
+| [`cupertino_icons`](https://pub.dev/packages/cupertino_icons) | iOS icons |
+| dev: [`flutter_lints`](https://pub.dev/packages/flutter_lints) | lint rules |
+| dev: [`flutter_launcher_icons`](https://pub.dev/packages/flutter_launcher_icons), [`flutter_native_splash`](https://pub.dev/packages/flutter_native_splash) | app icon and splash screen |
+
 ## Run it
 
 Requirements: Flutter 3.38 or newer (stable channel), Xcode for the iOS
@@ -39,7 +72,7 @@ Checks:
 
 ```bash
 flutter analyze
-flutter test               # 200+ tests, no real network needed
+flutter test               # 207 tests, no real network needed
 ```
 
 Try the deep link on a running simulator or emulator:
@@ -72,6 +105,7 @@ adb shell am start -a android.intent.action.VIEW -d "narxoz://store/product/1"  
 | Requirement | Where |
 |---|---|
 | Centralized store with Provider (`ChangeNotifier`) | [`app_state.dart`](lib/providers/app_state.dart): `AppState extends ChangeNotifier`, provided above `MaterialApp` in [`app.dart`](lib/app.dart) |
+| Lists are never changed in place | `storeCart = [...storeCart, p]`, `expenses = [e, ...expenses]`, then `notifyListeners()`: a new list each time, so `context.select` sees the change |
 | Multi-screen sync with a badge | add a product on «Товар» → the counter updates on the product screen, the store list, the cart and the «Магазин» tab: [`cart_badge.dart`](lib/widgets/cart_badge.dart), [`shell.dart`](lib/screens/shell.dart) |
 | `context.watch` in build, `context.read` in handlers | e.g. [`product_detail.dart`](lib/screens/product_detail.dart): `watch` for the button state, `read` in `onTap`; `context.select` for the badges |
 
@@ -82,6 +116,7 @@ adb shell am start -a android.intent.action.VIEW -d "narxoz://store/product/1"  
 | Live HTTP calls to a real REST API | [`product_api.dart`](lib/services/product_api.dart): `http` GET `https://fakestoreapi.com/products` and `/products/{id}`, 10 s timeout, status codes |
 | Type-safe `Product.fromJson` with `(json['price'] as num).toDouble()` | [`product.dart`](lib/models/product.dart) |
 | 3 UI states: loading → success → error with retry | `enum LoadState` + `switch` in [`store.dart`](lib/screens/store.dart): spinner, list, «Нет связи с магазином» + **Повторить** |
+| No internet (`SocketException`) | `try` / `on SocketException` in [`product_api.dart`](lib/services/product_api.dart) → «Нет подключения к интернету»; **Повторить** calls `_load()` again |
 
 ### 5. Local storage & offline persistence
 

@@ -2,6 +2,7 @@
 // debounce, Hero/PageView, global cart badge, disk storage (kill & restart),
 // secure login storage, deep links, and zero overflow on every screen.
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -236,6 +237,40 @@ void main() {
       await t.tap(find.byKey(const Key('store-retry')));
       await t.pumpAndSettle();
       expect(find.text('Fjallraven Backpack'), findsOneWidget);
+    });
+
+    test('no internet (SocketException) → readable message', () async {
+      final api = ProductApi(
+        client: MockClient(
+          (_) async => throw const SocketException('Failed host lookup'),
+        ),
+      );
+      await expectLater(
+        api.fetchProducts(),
+        throwsA(
+          isA<ProductApiException>().having(
+            (e) => e.message,
+            'message',
+            'Нет подключения к интернету',
+          ),
+        ),
+      );
+    });
+
+    test('store builds a new list instead of changing the old one', () {
+      final s = AppState(clock: clock, autoProgress: false);
+      final before = s.storeCart;
+      s.addToStoreCart(
+        Product.fromJson(productsJson.first as Map<String, dynamic>),
+      );
+      expect(identical(before, s.storeCart), isFalse);
+      expect(before, isEmpty, reason: 'the old list stays as it was');
+      expect(s.storeCart, hasLength(1));
+
+      final expensesBefore = s.expenses;
+      s.addExpense(500, Category.food);
+      expect(identical(expensesBefore, s.expenses), isFalse);
+      expect(s.expenses.length, expensesBefore.length + 1);
     });
 
     testWidgets('pull-to-refresh reloads the list', (t) async {

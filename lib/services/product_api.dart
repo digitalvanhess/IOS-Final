@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:http/http.dart' as http;
 
@@ -50,10 +51,15 @@ class ProductApi {
     final http.Response response;
     try {
       response = await client.get(Uri.parse('$baseUrl$path')).timeout(timeout);
+    } on SocketException {
+      // No internet: airplane mode, Wi-Fi off, DNS can't resolve the host.
+      // (http 1.x throws an error that is both ClientException and
+      // SocketException, so this branch catches it first.)
+      throw const ProductApiException('Нет подключения к интернету');
     } on TimeoutException {
       throw const ProductApiException('Сервер не ответил за 10 секунд');
     } on http.ClientException {
-      // No internet, DNS error, connection closed...
+      // Any other connection error (closed client, broken response...).
       throw const ProductApiException('Нет подключения к интернету');
     }
 

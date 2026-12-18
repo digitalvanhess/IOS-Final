@@ -26,10 +26,14 @@ Future<void> _loadFonts() async {
   final manrope = FontLoader('Manrope')
     ..addFont(rootBundle.load('assets/fonts/Manrope-Variable.ttf'));
   await manrope.load();
-  final dejavu = File('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf');
-  if (dejavu.existsSync()) {
+  // A font with the ₸ sign: DejaVu on Linux, SF on macOS.
+  final tenge = [
+    '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+    '/System/Library/Fonts/SFNS.ttf',
+  ].map(File.new).where((f) => f.existsSync()).firstOrNull;
+  if (tenge != null) {
     final fb = FontLoader('TengeFallback')
-      ..addFont(Future.value(ByteData.view(dejavu.readAsBytesSync().buffer)));
+      ..addFont(Future.value(ByteData.view(tenge.readAsBytesSync().buffer)));
     await fb.load();
   }
   final root = Platform.environment['FLUTTER_ROOT'];
